@@ -1,10 +1,10 @@
-# world-weather-dashboard
+# World Weather Dashboard
 
-This project collects current weather data from the Time and Date Weather Around the World website. Selenium loads the live webpage, and pandas extracts, cleans, and saves the weather data for future analysis and visualization.
+This project collects current weather data from the Time and Date Weather Around the World website. Selenium loads the webpage, and Pandas extracts, cleans, and saves the data for analysis and visualization.
 
 ## Current Progress
 
-The web scraper collects:
+The project collects:
 
 - City
 - Country
@@ -14,13 +14,15 @@ The web scraper collects:
 - Local time
 - Scraping timestamp
 
-The program saves both the original scraped data and a cleaned version.
+The project saves the original and cleaned data as CSV files. It also imports both files into separate tables in a SQLite database.
 
 ## Files
 
 - `scrape_weather.py` — scrapes and cleans the weather data
+- `load_database.py` — imports the CSV files into SQLite
 - `weather_raw.csv` — original scraped data
 - `weather_clean.csv` — cleaned weather data
+- `weather.db` — SQLite database
 - `requirements.txt` — required Python packages
 
 ## Setup
@@ -29,16 +31,28 @@ Install the required packages:
 
 ```bash
 python -m pip install -r requirements.txt
-
 ```
 
-## Run the Scraper
+## Run the Project
+
+Scrape and clean the weather data:
 
 ```bash
 python scrape_weather.py
 ```
 
-The script opens Chrome, retrieves the current weather table, and creates the raw and cleaned CSV files.
+Create the SQLite database:
+
+```bash
+python load_database.py
+```
+
+## Database
+
+The SQLite database contains two tables:
+
+- `weather_raw`
+- `weather_clean`
 
 ## Data Source
 
@@ -46,4 +60,4 @@ The script opens Chrome, retrieves the current weather table, and creates the ra
 
 ## Future Development
 
-The project will later store the cleaned data in SQLite and display interactive weather visualizations in a Streamlit dashboard.
+The project will later use Streamlit to display interactive weather visualizations.

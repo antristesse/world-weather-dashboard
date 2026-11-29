@@ -67,6 +67,10 @@ The dashboard includes:
 
 The charts and summary metrics update when a country is selected.
 
+## Dashboard Preview
+
+![World Weather Dashboard](dashboard_screenshot.png)
+
 ## Database
 
 The SQLite database contains two tables:

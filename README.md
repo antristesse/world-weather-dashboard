@@ -2,7 +2,7 @@
 
 This project collects current weather data from the Time and Date Weather Around the World website. Selenium loads the webpage, and Pandas extracts, cleans, and saves the data for analysis and visualization.
 
-## Current Progress
+## Project Features
 
 The project collects:
 
@@ -14,12 +14,13 @@ The project collects:
 - Local time
 - Scraping timestamp
 
-The project saves the original and cleaned data as CSV files. It also imports both files into separate tables in a SQLite database.
+The project saves the original and cleaned data as CSV files. It also imports both files into separate tables in a SQLite database and displays the cleaned data in an interactive Streamlit dashboard.
 
 ## Files
 
 - `scrape_weather.py` — scrapes and cleans the weather data
 - `load_database.py` — imports the CSV files into SQLite
+- `streamlit_app.py` — creates the interactive weather dashboard
 - `weather_raw.csv` — original scraped data
 - `weather_clean.csv` — cleaned weather data
 - `weather.db` — SQLite database
@@ -47,6 +48,25 @@ Create the SQLite database:
 python load_database.py
 ```
 
+Start the Streamlit dashboard:
+
+```bash
+python -m streamlit run streamlit_app.py
+```
+
+## Dashboard
+
+The dashboard includes:
+
+- A country selection filter
+- Weather summary metrics
+- A chart of the ten hottest cities
+- A temperature distribution chart
+- A temperature and wind speed comparison
+- A table containing the filtered weather data
+
+The charts and summary metrics update when a country is selected.
+
 ## Database
 
 The SQLite database contains two tables:
@@ -54,10 +74,8 @@ The SQLite database contains two tables:
 - `weather_raw`
 - `weather_clean`
 
+The Streamlit dashboard reads the cleaned weather data from the `weather_clean` table.
+
 ## Data Source
 
 [Time and Date: Weather Around the World](https://www.timeanddate.com/weather/)
-
-## Future Development
-
-The project will later use Streamlit to display interactive weather visualizations.
